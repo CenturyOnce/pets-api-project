@@ -11,7 +11,18 @@ from .serializers import (
 )
 
 
-@extend_schema(tags=['Authentication'])
+from drf_spectacular.utils import extend_schema, OpenApiParameter
+from rest_framework import serializers
+
+@extend_schema(
+    tags=['Authentication'],
+    request=UserRegistrationSerializer,
+    responses={
+        201: OpenApiParameter(name='message', type=str, description='Сообщение об успехе'),
+        400: serializers.Serializer,
+    },
+    description="Регистрация нового пользователя. Требует username, email, password и password_confirm."
+)
 @api_view(['POST'])
 @permission_classes([permissions.AllowAny])
 def register_view(request):
